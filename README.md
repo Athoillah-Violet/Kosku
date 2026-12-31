@@ -325,8 +325,8 @@ Tabel `catatan(id INTEGER PRIMARY KEY AUTOINCREMENT, judul TEXT, isi TEXT, seles
 
 ### Fase 8 - Pengumpulan
 - [x] Tes alur lengkap dengan 2 akun (pemilik dan penyewa)
-- [ ] `flutter build apk --release`, tes di HP (nama apk nya sekarang kosku jadikan KosKu)
-- [ ] (PEMILIK) Upload ke GitHub dan upload APK
+- [ ] `flutter build apk --release`, tes di HP (nama apk sudah diubah ke `KosKu`)
+- [ ] (PEMILIK) Upload ke GitHub (`https://github.com/Athoillah-Violet/Kosku.git`) dan upload APK
 - [ ] (PEMILIK) Screenshot + penjelasan, buat PDF (link GitHub, link APK)
 
 ## Catatan Sesi
@@ -352,6 +352,4 @@ Tabel `catatan(id INTEGER PRIMARY KEY AUTOINCREMENT, judul TEXT, isi TEXT, seles
 - 2026-12-31 - Penyesuaian DrawerHeader: Menghilangkan latar abu-abu pada kotak teks `KosKu` / status peran di `DrawerHeader` (`beranda_page.dart`) agar transparan penuh dengan bayangan teks tipis. - Tidak ada. - Pemilik tes di HP lalu lanjut Fase 8.
 - 2026-12-31 - Multi-foto Kamar (Maks 4): Menambahkan upload hingga 4 foto kamar di `form_kamar_page.dart`, slideshow `PageView` + zoom di `detail_kamar_page.dart`, dan badge jumlah foto di `beranda_page.dart` (`services.dart` kompatibel dengan data lama). - Tidak ada. - Pemilik tes di HP lalu lanjut Fase 8.
 - 2026-12-31 - Keluar Paksa & Berhenti Sewa: Menambahkan fitur pemilik mengeluarkan paksa penyewa (alasan wajib + notif ke penyewa + peringatan) dan penyewa berhenti/batal sewa sukarela di `detail_kamar_page.dart` (peringatan uang tidak kembali, alasan opsional, tercatat di laporan). - Perlu update Firestore Rules `kamar` agar penyewa bisa mengosongkan kamarnya sendiri. - Pemilik update Rules lalu tes di HP.
-- 2026-12-31 - Penyesuaian DrawerHeader: Menghilangkan latar abu-abu pada kotak teks `KosKu` / status peran di `DrawerHeader` (`beranda_page.dart`) agar transparan penuh dengan bayangan teks tipis. - Tidak ada. - Pemilik tes di HP lalu lanjut Fase 8.
-- 2026-12-31 - Multi-foto Kamar (Maks 4): Menambahkan upload hingga 4 foto kamar di `form_kamar_page.dart`, slideshow `PageView` + zoom di `detail_kamar_page.dart`, dan badge jumlah foto di `beranda_page.dart` (`services.dart` kompatibel dengan data lama). - Tidak ada. - Pemilik tes di HP lalu lanjut Fase 8.
-- 2026-12-31 - Keluar Paksa & Berhenti Sewa: Menambahkan fitur pemilik mengeluarkan paksa penyewa (alasan wajib + notif ke penyewa + peringatan) dan penyewa berhenti/batal sewa sukarela di `detail_kamar_page.dart` (peringatan uang tidak kembali, alasan opsional, tercatat di laporan). - Perlu update Firestore Rules `kamar` agar penyewa bisa mengosongkan kamarnya sendiri. - Pemilik update Rules lalu tes di HP.
+- 2026-12-31 - Fase 8 (Release & Laporan): Mengubah `android:label` menjadi `KosKu`, membuat `LAPORAN_PROJECT.md` sesuai poin soal A–E lengkap dengan placeholder screenshot, inisialisasi Git + remote `https://github.com/Athoillah-Violet/Kosku.git`, dan build `app-release.apk`. - Tidak ada. - Pemilik tes `app-release.apk` di HP, push ke GitHub, dan lengkapi screenshot di `LAPORAN_PROJECT.md`.
