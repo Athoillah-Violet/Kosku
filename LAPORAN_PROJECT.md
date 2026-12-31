@@ -15,7 +15,7 @@
 - **NPM:** 24670012
 - **Mata Kuliah:** Mobile Programming (Project Akhir Semester)
 - **Link GitHub Source Code:** https://github.com/Athoillah-Violet/Kosku.git
-- **Link File APK Release:** `[ISI LINK GOOGLE DRIVE / RELEASE APK DI SINI]`
+- **Link File APK Release:** https://drive.google.com/drive/folders/1sFuN5uiRiBXyXKZwhAG3ySJGdE7iZxUv?usp=sharing
 
 ---
 
