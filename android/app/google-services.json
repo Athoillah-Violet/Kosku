@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "920853684952",
+    "project_id": "kosku-883ee",
+    "storage_bucket": "kosku-883ee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:920853684952:android:7256e470116889bd39edad",
+        "android_client_info": {
+          "package_name": "com.example.kosku"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "920853684952-0keh7mr7vi11c21e14el7novh2lm1cs9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.kosku",
+            "certificate_hash": "e7291d03ab4d444352322edf69ccbe43ca46a54c"
+          }
+        },
+        {
+          "client_id": "920853684952-3hv5249kq3esjs23uq0ujhe7oicc2j86.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7tPFIhst62sgITHn_yXL4-yN-pEmaa6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "920853684952-3hv5249kq3esjs23uq0ujhe7oicc2j86.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
