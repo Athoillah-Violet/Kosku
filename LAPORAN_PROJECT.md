@@ -1,31 +1,43 @@
 # Laporan Project Akhir Semester — Mobile Programming
 **Aplikasi: KosKu (Aplikasi Sewa & Pengelolaan Kost Berbasis Flutter)**
 
+> **Catatan Format Dokumen (untuk konversi ke Word / `.docx`):**
+> - **Font:** Times New Roman
+> - **Judul Utama:** 12 pt, Bold
+> - **Subjudul / Poin:** 11 pt, Bold
+> - **Teks Isi:** 11 pt, Regular
+> - **Spasi:** 1,15 atau 1,5 (menyesuaikan agar rapi)
+> - **Tabel (jika diperlukan):** Polos tanpa hiasan (garis hitam tipis standar, tanpa warna latar mencolok)
+> - **Bagian `[TEMPEL SCREENSHOT DI SINI: ...]`:** Biarkan kosong berupa tempat/kotak keterangan agar mudah diisi gambar secara manual sebelum diekspor ke PDF.
+
+## Identitas Mahasiswa
+- **Nama:** Ahmad Athoillah Almadany
+- **NPM:** 24670012
+- **Mata Kuliah:** Mobile Programming (Project Akhir Semester)
 - **Link GitHub Source Code:** https://github.com/Athoillah-Violet/Kosku.git
 - **Link File APK Release:** `[ISI LINK GOOGLE DRIVE / RELEASE APK DI SINI]`
-- **Nama Pembuat:** Athoillah
 
 ---
 
 ## A. Deskripsi Project
-**KosKu** adalah aplikasi mobile Android berbasis Flutter untuk pengelolaan dan penyewaan 1 rumah kost. Aplikasi ini memiliki 3 peran pengguna:
-1. **Tamu (tanpa login):** Dapat melihat daftar kamar, detail kamar, slideshow foto, dan inventaris kost.
-2. **Penyewa (login Google):** Dapat mengisi data diri, mengajukan sewa kamar, membatalkan/berhenti sewa, mengirim bukti pembayaran (QRIS / transfer BRI), melapor kerusakan/kejadian, serta menerima notifikasi.
-3. **Pemilik/Admin (login Google email pemilik):** Dapat mengelola kamar (tambah, edit, hapus, hingga 4 foto per kamar), menyetujui/menolak/mengeluarkan paksa penyewa, memverifikasi pembayaran + melihat transparansi status bayar per kamar, menanggapi laporan, mengirim notifikasi manual maupun pengingat otomatis belum bayar, mengelola inventaris kost (REST API), dan mencatat tugas pemilik secara offline (SQLite).
+**KosKu** adalah aplikasi mobile Android berbasis Flutter untuk pengelolaan dan penyewaan 1 rumah kost. Aplikasi ini dirancang sederhana, ringan, dan memiliki 3 peran pengguna:
+1. **Tamu (tanpa login):** Dapat melihat daftar kamar, detail kamar, slideshow foto, profil kost, dan inventaris kost.
+2. **Penyewa (login Google):** Dapat mengisi data diri & foto profil, mengajukan sewa kamar, membatalkan/berhenti sewa, mengirim bukti pembayaran (QRIS / transfer BRI), melapor kerusakan/kejadian, serta menerima notifikasi.
+3. **Pemilik/Admin (login Google email pemilik):** Dapat mengelola kamar (tambah, edit, hapus, hingga 4 foto per kamar), menyetujui/menolak/mengeluarkan paksa penyewa, memverifikasi pembayaran + memantau transparansi status bayar per kamar, menanggapi laporan, mengirim notifikasi manual maupun pengingat otomatis belum bayar, mengelola inventaris kost (REST API), dan mencatat tugas pemilik secara offline (SQLite).
 
 ---
 
 ## B. Ketentuan Project (Jumlah Halaman & CRUD)
-Aplikasi **KosKu** memiliki **9 halaman utama** (melebihi syarat minimal 6 halaman) yang saling terhubung melalui `Navigator.push` dan `Drawer`:
+Aplikasi **KosKu** memiliki **9 halaman utama** (melebihi syarat minimal 6 halaman) yang saling terhubung melalui `Navigator.push`, `showModalBottomSheet`, dan `Drawer`:
 1. `BerandaPage` (`lib/beranda_page.dart`) — Daftar kamar (`GridView`), ringkasan, menu cepat, Drawer, dan panel notifikasi.
 2. `DetailKamarPage` (`lib/detail_kamar_page.dart`) — Detail kamar, slideshow foto, ajukan sewa, persetujuan, keluar paksa/berhenti sewa, dan tombol WhatsApp.
 3. `FormKamarPage` (`lib/form_kamar_page.dart`) — Tambah dan edit data kamar (hingga 4 foto).
-4. `ProfilPage` (`lib/profil_page.dart`) — Login/logout Google, upload foto profil, form data diri, daftar semua profil pengguna (khusus pemilik), dan kartu info kost.
+4. `ProfilPage` (`lib/profil_page.dart`) — Login/logout Google, upload foto profil, ringkasan & edit data diri, daftar semua profil pengguna (khusus pemilik), dan kartu info kost.
 5. `PembayaranPage` (`lib/pembayaran_page.dart`) — Transparansi status bayar per kamar, info QRIS/BRI, kirim bukti bayar, riwayat, dan verifikasi pemilik.
 6. `LaporanPage` (`lib/laporan_page.dart`) — Kirim laporan kerusakan/kejadian, daftar laporan, dan tanggapan pemilik.
 7. `InventarisPage` (`lib/inventaris_page.dart`) — CRUD data barang inventaris kost via REST API.
 8. `CatatanPage` (`lib/catatan_page.dart`) — CRUD catatan pemilik secara offline via SQLite.
-9. Panel Notifikasi (`_PanelNotifikasi` modal sheet di `lib/beranda_page.dart`) — Daftar notifikasi penyewa serta pengirim notifikasi manual & otomatis pemilik.
+9. Panel Notifikasi (`_PanelNotifikasi` di `lib/beranda_page.dart`) — Daftar notifikasi penyewa serta pengirim notifikasi manual & otomatis pemilik.
 
 ---
 
@@ -41,25 +53,68 @@ Menggunakan berbagai widget Material 3 di seluruh halaman, antara lain: `Scaffol
 - `List<String>` & `List<Map<String, dynamic>>`: `_daftarFoto` (maksimal 4 foto kamar), `_daftarBulan`, daftar inventaris API, dan daftar catatan SQLite.
 
 ### 3. Operator dan Ekspresi
-- **Aritmatika:** Menghitung saran nominal pembayaran otomatis (`_hargaKamarDipilih * jumlahBulan`), penjumlahan total pembayaran diterima (`total += ...`), dan penghitungan jumlah bulan (`_bulanSampaiIdx - _bulanMulaiIdx + 1`).
-- **Perbandingan & Logika:** Validasi angka harga (`angka == null || angka <= 0`), batas total karakter base64 (`totalKarakter > 700000`), filter awalan `KOS-` (`!name.startsWith(prefixInventaris)`), dan pengecekan peran pemilik (`email != null && email.toLowerCase() == emailPemilik.toLowerCase()`).
+- **Aritmatika:** Menghitung saran nominal pembayaran otomatis (`_hargaKamarDipilih * jumlahBulan`) dan penjumlahan total pembayaran diterima (`total += ...`).
+- **Perbandingan & Logika:** Validasi angka harga (`angka == null || angka <= 0`), batas total karakter base64 (`totalKarakter > 700000`), filter awalan `KOS-` (`!name.startsWith(prefixInventaris)`), dan deteksi peran pemilik:
+```dart
+bool get adalahPemilik {
+  final email = userSekarang?.email;
+  return email != null && email.toLowerCase() == emailPemilik.toLowerCase();
+}
+```
 
 ### 4. Struktur Kondisi (`if-else` & `switch-case`)
-- `switch-case` pada `warnaStatusKamar(status)` di `lib/services.dart` (hijau untuk `kosong`, kuning untuk `menunggu`, merah untuk `terisi`) serta `_warnaStatus()` di `lib/pembayaran_page.dart` dan `lib/laporan_page.dart`.
-- `if-else` untuk membedakan tampilan Tamu, Penyewa, dan Pemilik (misalnya tombol tambah/edit/hapus kamar, tombol verifikasi pembayaran, dan menu khusus pemilik).
+`switch-case` digunakan pada `warnaStatusKamar(status)` di `lib/services.dart` untuk menentukan warna status kamar, sedangkan `if-else` membedakan tampilan Tamu, Penyewa, dan Pemilik:
+```dart
+Color warnaStatusKamar(String status) {
+  switch (status) {
+    case 'kosong': return Colors.green;
+    case 'menunggu': return Colors.amber.shade700;
+    case 'terisi': return Colors.red;
+    default: return Colors.grey;
+  }
+}
+```
 
 ### 5. Navigasi Flutter
-Menggunakan `Navigator.push` dengan `MaterialPageRoute` untuk berpindah antarhalaman (dari `BerandaPage` ke `DetailKamarPage`, `FormKamarPage`, `ProfilPage`, `PembayaranPage`, `LaporanPage`, `InventarisPage`, `CatatanPage`), `Navigator.pop` untuk menutup halaman/dialog/drawer, serta `showModalBottomSheet` untuk panel notifikasi.
+Perpindahan antarhalaman menggunakan `Navigator.push` dengan `MaterialPageRoute`, `Navigator.pop` untuk menutup halaman/dialog/drawer, serta `showModalBottomSheet` untuk panel notifikasi.
 
 ### 6. Flutter Forms dan Validasi Input
-- **`lib/profil_page.dart`:** Form data diri dengan validasi nama wajib diisi, nomor WhatsApp wajib 10–15 digit angka (`RegExp(r'^[0-9]{10,15}$')`), alamat wajib diisi, dan keperluan opsional.
-- **`lib/form_kamar_page.dart`:** Validasi nomor kamar wajib diisi, harga angka `> 0`, dan fasilitas wajib diisi.
-- **`lib/pembayaran_page.dart` & `lib/laporan_page.dart`:** Validasi tahun, nominal, judul, dan keterangan laporan wajib diisi.
+Form validasi diterapkan pada `lib/profil_page.dart`, `lib/form_kamar_page.dart`, `lib/pembayaran_page.dart`, dan `lib/laporan_page.dart`. Contoh validasi nomor WhatsApp (wajib 10–15 digit angka) di `lib/profil_page.dart`:
+```dart
+validator: (v) {
+  final teks = (v ?? '').trim();
+  if (teks.isEmpty) return 'No. WhatsApp wajib diisi';
+  if (!RegExp(r'^[0-9]{10,15}$').hasMatch(teks)) {
+    return 'Isi angka 10 sampai 15 digit';
+  }
+  return null;
+},
+```
 
 ### 7. ListView, GridView, dan Transfer Data Antarhalaman
-- **`GridView.builder`:** Digunakan di `lib/beranda_page.dart` untuk menampilkan daftar kamar dalam 2 kolom beserta foto thumbnail, nomor kamar, badge status warna, dan harga sewa per bulan.
-- **`ListView.builder`:** Digunakan pada riwayat pembayaran (`lib/pembayaran_page.dart`), daftar laporan (`lib/laporan_page.dart`), daftar inventaris (`lib/inventaris_page.dart`), dan daftar catatan offline (`lib/catatan_page.dart`).
-- **Transfer Data Antarhalaman:** Saat kartu kamar di `GridView` pada `BerandaPage` diketuk, data `kamarId` (`doc.id`) dan `dataAwal` (`doc.data()`) dikirim melalui konstruktor menuju `DetailKamarPage(kamarId: doc.id, dataAwal: data)` dan ke `FormKamarPage(kamarId: ..., dataAwal: ...)` saat edit kamar.
+- **`GridView.builder` (`lib/beranda_page.dart`):** Menampilkan daftar kamar dalam grid 2 kolom.
+- **`ListView.builder`:** Menampilkan riwayat pembayaran (`lib/pembayaran_page.dart`), daftar laporan (`lib/laporan_page.dart`), inventaris (`lib/inventaris_page.dart`), dan catatan offline (`lib/catatan_page.dart`).
+- **Transfer Data Antarhalaman:** Saat kartu kamar di `GridView` diketuk, `kamarId` dan `dataAwal` dikirim ke `DetailKamarPage`:
+```dart
+GridView.builder(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2, crossAxisSpacing: 10, mainAxisSpacing: 10, childAspectRatio: 0.82,
+  ),
+  itemCount: daftarKamar.length,
+  itemBuilder: (context, index) {
+    final doc = daftarKamar[index];
+    return InkWell(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => DetailKamarPage(kamarId: doc.id, dataAwal: doc.data()),
+        ),
+      ),
+      child: Card(/* ... */),
+    );
+  },
+)
+```
 
 ### 8. Penggunaan Plugin Flutter
 Aplikasi menggunakan 9 plugin di `pubspec.yaml`:
@@ -79,29 +134,55 @@ Aplikasi menggunakan 9 plugin di `pubspec.yaml`:
 
 Aplikasi **KosKu** mengimplementasikan **ketiga metode CRUD sekaligus** dan semuanya berjalan nyata:
 
-1. **CRUD 1 — Firebase Cloud Firestore (`lib/services.dart`, `beranda_page.dart`, `detail_kamar_page.dart`, `form_kamar_page.dart`, `profil_page.dart`, `pembayaran_page.dart`, `laporan_page.dart`):**
-   - **Create:** Tambah kamar, simpan profil baru, kirim bukti bayar, kirim laporan, kirim notifikasi.
-   - **Read:** `StreamBuilder` real-time untuk kamar, pembayaran, laporan, notifikasi, dan daftar profil.
-   - **Update:** Edit kamar, ubah status sewa (`kosong`/`menunggu`/`terisi`), verifikasi pembayaran (`diterima`/`ditolak`), tanggapi laporan, tandai notifikasi dibaca.
-   - **Delete:** Hapus kamar kosong dan hapus notifikasi.
+1. **CRUD 1 — Firebase Cloud Firestore (`lib/services.dart`):**
+   Mengelola koleksi `users`, `kamar`, `pembayaran`, `laporan`, dan `notifikasi` secara real-time dengan `StreamBuilder`:
+   ```dart
+   Future<void> ajukanSewaKamar(String kamarId, String uid) async {
+     await FirebaseFirestore.instance.collection('kamar').doc(kamarId).update({
+       'status': 'menunggu',
+       'penyewaId': uid,
+     });
+   }
+   ```
 
 2. **CRUD 2 — REST API (`lib/inventaris_page.dart` & `lib/services.dart`):**
-   - Endpoint: `https://mathalibulhudamlonggo.com/api/index.php` (dengan filter awalan `KOS-` agar data tidak tercampur dengan pengguna lain).
-   - **Read (`GET`):** `ambilInventaris()` menampilkan daftar barang inventaris kost (dapat dilihat tamu, penyewa, maupun pemilik).
-   - **Create (`POST`):** `tambahInventaris()` menambah barang baru (khusus pemilik).
-   - **Update (`PUT`):** `ubahInventaris()` mengubah nama/jumlah barang (khusus pemilik).
-   - **Delete (`DELETE`):** `hapusInventaris()` menghapus barang dengan konfirmasi (khusus pemilik).
+   Mengelola inventaris barang kost ke endpoint `https://mathalibulhudamlonggo.com/api/index.php` (`GET`, `POST`, `PUT`, `DELETE`) dengan filter awalan `KOS-`:
+   ```dart
+   Future<void> tambahInventaris(String nama, int jumlah) async {
+     final res = await http.post(
+       Uri.parse(apiInventarisUrl),
+       headers: {'Content-Type': 'application/json'},
+       body: jsonEncode({'name': '$prefixInventaris$nama', 'quantity': jumlah}),
+     );
+     if (res.statusCode < 200 || res.statusCode >= 300) {
+       throw Exception('Gagal menambah barang (${res.statusCode})');
+     }
+   }
+   ```
 
 3. **CRUD 3 — Local Database SQLite (`lib/catatan_page.dart` & `lib/services.dart`):**
-   - Database lokal `kosku.db` dengan tabel `catatan(id, judul, isi, selesai)` yang berjalan **100% offline**.
-   - **Create:** `tambahCatatan()` menambah catatan tugas pemilik.
-   - **Read:** `ambilCatatan()` membaca daftar catatan dari penyimpanan lokal perangkat.
-   - **Update:** `ubahCatatan()` mengedit isi/judul catatan dan mencentang status selesai.
-   - **Delete:** `hapusCatatan()` menghapus catatan dengan dialog konfirmasi.
+   Mengelola catatan pemilik secara **100% offline** pada tabel `catatan(id, judul, isi, selesai)` di `kosku.db`:
+   ```dart
+   Future<void> tambahCatatan(String judul, String isi) async {
+     final db = await _bukaDb();
+     await db.insert('catatan', {'judul': judul, 'isi': isi, 'selesai': 0});
+   }
+   ```
 
 ---
 
-## E. Screenshot Aplikasi dan Penjelasan Singkat
+## E. Fitur Tambahan di Luar Ketentuan Soal (Nilai Bonus)
+Untuk meningkatkan kegunaan aplikasi secara nyata, ditambahkan beberapa fitur pelengkap:
+1. **Multi-Peran & Keamanan Firestore Rules:** Memisahkan hak akses Tamu, Penyewa, dan Pemilik langsung di aplikasi maupun server Rules Firestore.
+2. **Multi-Foto Kamar (Maksimal 4 Foto) + Slideshow & Zoom:** Penyewa dapat menggeser hingga 4 foto kamar (`PageView.builder`) dan mengetuk gambar untuk memperbesar (`InteractiveViewer`).
+3. **Transparansi Pembayaran per Kamar & Info QRIS/BRI:** Menampilkan status bayar tiap kamar (`SUDAH BAYAR`, `MENUNGGU`, `BELUM BAYAR`) dengan filter Bulan & Tahun, gambar QRIS yang bisa diperbesar, salin nomor rekening BRI, serta pilihan rentang bulan bayar dengan kalkulasi nominal otomatis.
+4. **Notifikasi In-App Real-Time (Otomatis & Manual):** Pemilik dapat mengirim pengingat otomatis ke seluruh penyewa aktif yang belum membayar bulan berjalan, mengirim notifikasi manual, serta otomatis mengirim notifikasi saat membalas laporan.
+5. **Keluarkan Paksa & Berhenti Sewa Sukarela:** Pemilik dapat mengeluarkan paksa penyewa (wajib mengisi alasan dan mengirim notifikasi), sementara penyewa dapat membatalkan pengajuan atau berhenti sewa dengan peringatan uang tidak kembali serta alasan opsional yang tercatat di laporan.
+6. **Integrasi WhatsApp (`url_launcher`):** Tombol chat langsung ke WhatsApp pemilik dengan pesan otomatis sesuai konteks kamar/kost.
+
+---
+
+## F. Screenshot Aplikasi dan Penjelasan Singkat
 
 ### 1. Halaman Beranda (GridView Kamar & Menu Cepat)
 `[TEMPEL SCREENSHOT DI SINI: Halaman Beranda menampilkan banner atas, ringkasan kamar kosong/terisi, bar menu cepat, dan GridView daftar kamar]`
