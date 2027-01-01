@@ -233,7 +233,8 @@ class _BerandaPageState extends State<BerandaPage> {
               .where((d) => d.data()['status'] == 'terisi')
               .length;
 
-          return Column(
+          return ListView(
+            padding: const EdgeInsets.only(bottom: 80),
             children: [
               // Banner gambar menu atas (ala referensi tema)
               Padding(
@@ -413,26 +414,31 @@ class _BerandaPageState extends State<BerandaPage> {
                 ),
               ),
 
-              // GridView daftar kamar
-              Expanded(
-                child: daftarKamar.isEmpty
-                    ? const Center(
-                        child: Text(
-                          'Belum ada data kamar.\nPemilik dapat menambahkan kamar dari tombol +.',
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    : GridView.builder(
-                        padding: const EdgeInsets.all(12),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 10,
-                          mainAxisSpacing: 10,
-                          childAspectRatio: 0.82,
-                        ),
-                        itemCount: daftarKamar.length,
-                        itemBuilder: (context, index) {
+              // GridView daftar kamar (ikut ter-scroll bersama banner & ringkasan)
+              if (daftarKamar.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 48, horizontal: 16),
+                  child: Center(
+                    child: Text(
+                      'Belum ada data kamar.\nPemilik dapat menambahkan kamar dari tombol +.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                )
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(12),
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: 0.82,
+                  ),
+                  itemCount: daftarKamar.length,
+                  itemBuilder: (context, index) {
                           final doc = daftarKamar[index];
                           final data = doc.data();
                           final nomor = (data['nomor'] ?? '-').toString();
@@ -580,7 +586,6 @@ class _BerandaPageState extends State<BerandaPage> {
                           );
                         },
                       ),
-              ),
             ],
           );
         },
